@@ -1,0 +1,359 @@
+Here is an original Western movie scene written as an acted SER experience. The dialogue is not simply displayed as subtitles: the runtime controls the actors' expressions, body language, camera, pauses, music, sound effects, and emotional delivery.
+
+The example is called **THE LAST WATER**. It demonstrates how a narrative can be represented as compact bytecode, with a columnar hex dump and comments explaining what the player is doing.
+
+# THE LAST WATER
+
+### A Western film scene — SER Narrative Bytecode demonstration
+
+**Genre:** Western drama\
+**Scene:** The abandoned sheriff's office, just before sunrise.\
+**Characters:**
+
+- **CAL ROURKE:** A rancher in his late forties. Tired, proud, carrying the weight of a decision he regrets.
+- **SHERIFF ADA BELL:** A woman in her forties. Controlled, resolute, grieving, and unwilling to forgive easily.
+
+**Scene premise:** A drought has emptied the town's river. Cal signed an agreement that allowed a private ranching company to fence off the last spring. Ada's brother died trying to keep the townspeople supplied with water. Cal has returned to admit what he did.
+
+---
+
+# PART 1 — THE CINEMATIC EXPERIENCE
+
+## Opening shot
+
+*Black screen.*
+
+A low wind moves across the desert. A loose sign creaks above an abandoned wooden street. Dust crosses the road in thin sheets.
+
+A distant church bell sounds once.
+
+The camera slowly approaches the sheriff's office. One lamp burns behind the window.
+
+**CAMERA:** Slow forward tracking shot. Wide-angle composition. Warm lantern light against a blue-gray dawn.
+
+**SOUND:** Wind, wooden sign, distant bell.
+
+*Inside, Ada sits behind the desk. Her hat rests beside an unfinished cup of coffee. She has been waiting.*
+
+The door opens.
+
+Cal enters. He stops just inside the doorway.
+
+Ada does not look up.
+
+---
+
+## Dialogue and acting
+
+**CAL** *(quietly, almost apologetically)*
+
+"You kept the lamp burning."
+
+**ADA** *(dry, without looking at him)*
+
+"Someone had to make this place look occupied."
+
+*Cal removes his hat. He looks at the empty chair opposite her. He does not sit.*
+
+**CAL** *(voice strained)*
+
+"I rode three counties to hear you say that?"
+
+**ADA** *(slowly raises her eyes)*
+
+"No. You rode three counties because the river's gone dry, and you know who signed the papers."
+
+*Silence.*
+
+*Cal looks down. His jaw tightens. His fingers close around the brim of his hat.*
+
+**CAL**
+
+"I signed what they put in front of me. I didn't know they'd fence the spring."
+
+**ADA** *(bitterly)*
+
+"You always were good at not knowing."
+
+*She stands. She moves toward the window, keeping her back to him.*
+
+**CAL** *(voice beginning to break)*
+
+"My boy drank from that spring. Every morning. I thought I was buying him a future."
+
+**ADA** *(painfully, with anger underneath the grief)*
+
+"And I buried my brother beside a creek that stopped running."
+
+*Cal cannot answer. His eyes move toward the floor. The wind rattles the window.*
+
+**CAL** *(after a long pause)*
+
+"I can open the gate. At first light. Let the town draw water."
+
+**ADA** *(turning toward him, quieter now)*
+
+"You can do more than that. You can stand in the street and tell them why."
+
+**CAL** *(defensively)*
+
+"They'll call me a thief."
+
+**ADA** *(firm, but no longer shouting)*
+
+"Then let them hear it from a man who finally knows what he stole."
+
+*Cal slowly puts his hat on the desk. It is a small gesture, but it changes the scene. He is no longer preparing to leave.*
+
+**CAL** *(almost a whisper)*
+
+"Will you be there?"
+
+**ADA** *(softly)*
+
+"I never left."
+
+---
+
+## Closing shot
+
+*Ada returns to her desk. Cal remains standing. Neither character smiles.*
+
+The camera slowly pulls back through the doorway.
+
+The first sunlight reaches the street.
+
+A horse moves outside. Its saddle creaks.
+
+The wind fades beneath a restrained orchestral theme.
+
+**FADE OUT.**
+
+---
+
+# PART 2 — SER NARRATIVE EXTENSION
+
+For this demonstration, the narrative system uses a proposed instruction group:
+
+| Group     | ID   | Purpose                          |
+| --------- | ---- | -------------------------------- |
+| NARRATIVE | `10` | Cinematic direction and dialogue |
+
+This is an extension to the earlier SER opcode card, not an already-frozen part of the core registry.
+
+## Narrative opcode definitions
+
+| Opcode | Instruction      | Purpose                                  |
+| ------ | ---------------- | ---------------------------------------- |
+| `01`   | NARRATIVE_BEGIN  | Begin an experience scene                |
+| `02`   | CAMERA           | Camera shot and target                   |
+| `03`   | ACTOR_STAGE      | Set actor pose and emotional state       |
+| `04`   | DIALOGUE_REF     | Play dialogue from the string pool       |
+| `05`   | ACTOR_ACTION     | Execute an actor movement                |
+| `06`   | PAUSE            | Timed dramatic pause                     |
+| `07`   | SOUND_EFFECT     | Play a sound effect                      |
+| `08`   | MUSIC            | Start or change music                    |
+| `09`   | LIGHTING         | Change scene lighting                    |
+| `0A`   | EXPRESSION       | Set facial expression                    |
+| `0B`   | GESTURE          | Execute a body gesture                   |
+| `0C`   | SUBTITLE         | Display dialogue text                    |
+| `0D`   | NARRATIVE_BRANCH | Branch according to an expression result |
+| `0E`   | SCENE_TRANSITION | Transition to another scene              |
+| `7F`   | NARRATIVE_END    | End the narrative block                  |
+
+## Operand formats for this example
+
+| Operand        | Size    | Description                |
+| -------------- | ------- | -------------------------- |
+| Actor ID       | 2 bytes | Numeric actor reference    |
+| Pose ID        | 2 bytes | Body pose                  |
+| Emotion ID     | 1 byte  | Emotional state            |
+| Intensity      | 1 byte  | Emotional intensity, 0–100 |
+| Text ID        | 2 bytes | String-pool reference      |
+| Shot ID        | 1 byte  | Camera shot type           |
+| Target ID      | 2 bytes | Scene object or actor      |
+| Duration       | 2 bytes | Milliseconds               |
+| Asset ID       | 2 bytes | Sound or music resource    |
+| Payload length | 2 bytes | Little-endian byte count   |
+
+Every instruction uses this extension record format:
+
+```
+[GROUP][OPCODE][PAYLOAD_LENGTH_LO][PAYLOAD_LENGTH_HI][PAYLOAD...]
+```
+
+The length describes the payload only.
+
+---
+
+# PART 3 — COLUMNAR HEX DUMP
+
+**Scene 07 — Sheriff Office**
+
+The following is a real byte layout for the illustrative records shown. Numeric values are little-endian. Dialogue text is stored separately in the string pool.
+
+## Opening and staging
+
+| Offset | Hexadecimal bytes               | Decoded instruction | Narrative / acting comment                       |
+| ------ | ------------------------------- | ------------------- | ------------------------------------------------ |
+| `0000` | `10 01 04 00 01 00 07 00`       | NARRATIVE_BEGIN     | Start experience 1, scene 7.                     |
+| `0008` | `10 02 05 00 01 00 01 B8 0B`    | CAMERA              | Establish wide shot, target 0100, 3000 ms.       |
+| `0011` | `10 03 06 00 01 00 20 00 02 46` | ACTOR_STAGE         | Cal: guarded pose, wary emotion, intensity 70.   |
+| `001B` | `10 03 06 00 02 00 21 00 01 37` | ACTOR_STAGE         | Ada: arms folded, guarded emotion, intensity 55. |
+
+**Narrative block comment:**
+
+The player establishes the environment before dialogue begins. Both characters already have emotional states. The actors are not idle models waiting for subtitles: their body poses, gaze, facial animation, and movement are controlled by the experience runtime.
+
+## Dialogue block
+
+| Offset | Hexadecimal bytes               | Decoded instruction | Narrative / acting comment     |
+| ------ | ------------------------------- | ------------------- | ------------------------------ |
+| `0025` | `10 04 06 00 01 00 01 02 E9 03` | DIALOGUE_REF        | Cal speaks quietly; wary.      |
+| `002F` | `10 04 06 00 02 00 02 01 EA 03` | DIALOGUE_REF        | Ada responds dryly; guarded.   |
+| `0039` | `10 04 06 00 01 00 03 03 EB 03` | DIALOGUE_REF        | Cal's voice strains.           |
+| `0043` | `10 04 06 00 02 00 01 04 EC 03` | DIALOGUE_REF        | Ada turns toward him; resolve. |
+| `004D` | `10 04 06 00 01 00 01 02 ED 03` | DIALOGUE_REF        | Cal struggles to explain.      |
+| `0057` | `10 04 06 00 02 00 02 05 EE 03` | DIALOGUE_REF        | Ada's anger surfaces.          |
+| `0061` | `10 04 06 00 01 00 03 03 EF 03` | DIALOGUE_REF        | Cal's guilt becomes visible.   |
+| `006B` | `10 04 06 00 02 00 03 03 F0 03` | DIALOGUE_REF        | Ada speaks through grief.      |
+| `0075` | `10 04 06 00 01 00 01 04 F1 03` | DIALOGUE_REF        | Cal offers to open the gate.   |
+| `007F` | `10 04 06 00 02 00 04 04 F2 03` | DIALOGUE_REF        | Ada's voice softens.           |
+| `0089` | `10 04 06 00 01 00 02 05 F3 03` | DIALOGUE_REF        | Cal becomes defensive.         |
+| `0093` | `10 04 06 00 02 00 01 04 F4 03` | DIALOGUE_REF        | Ada delivers her challenge.    |
+| `009D` | `10 04 06 00 01 00 06 06 F5 03` | DIALOGUE_REF        | Cal whispers his question.     |
+| `00A7` | `10 04 06 00 02 00 04 06 F6 03` | DIALOGUE_REF        | Ada responds with tenderness.  |
+
+**Narrative block comment:**
+
+Each dialogue record references a string and specifies the speaker, delivery style, and emotional state. The runtime can synchronize voice performance, facial expressions, eye movement, and subtitles to the same dialogue event.
+
+## Closing action and sound
+
+| Offset | Hexadecimal bytes               | Decoded instruction | Narrative / acting comment        |
+| ------ | ------------------------------- | ------------------- | --------------------------------- |
+| `00B1` | `10 05 06 00 02 00 31 00 B0 04` | ACTOR_ACTION        | Ada returns to the desk; 1200 ms. |
+| `00BB` | `10 06 02 00 84 03`             | PAUSE               | Hold for 900 ms.                  |
+| `00C1` | `10 07 03 00 20 02 48`          | SOUND_EFFECT        | Play sound asset 0220 at gain 72. |
+| `00C8` | `10 08 03 00 01 03 02`          | MUSIC               | Start music asset 0301 in mode 2. |
+| `00CF` | `10 7F 00 00`                   | NARRATIVE_END       | End the narrative block.          |
+
+**Narrative block comment:**
+
+The pause is intentional. The runtime lets the characters remain on screen after the last spoken line. The music and environmental audio take over the emotional presentation. The scene then transitions to the next experience segment.
+
+---
+
+# PART 4 — STRING POOL
+
+The dialogue strings are separate from the instruction stream. This prevents long text from making the executable instruction stream unnecessarily large.
+
+| Text ID | Actor | Dialogue                                                                                      |
+| ------- | ----- | --------------------------------------------------------------------------------------------- |
+| `03E9`  | Cal   | You kept the lamp burning.                                                                    |
+| `03EA`  | Ada   | Someone had to make this place look occupied.                                                 |
+| `03EB`  | Cal   | I rode three counties to hear you say that?                                                   |
+| `03EC`  | Ada   | No. You rode three counties because the river's gone dry, and you know who signed the papers. |
+| `03ED`  | Cal   | I signed what they put in front of me. I didn't know they'd fence the spring.                 |
+| `03EE`  | Ada   | You always were good at not knowing.                                                          |
+| `03EF`  | Cal   | My boy drank from that spring. Every morning. I thought I was buying him a future.            |
+| `03F0`  | Ada   | And I buried my brother beside a creek that stopped running.                                  |
+| `03F1`  | Cal   | I can open the gate. At first light. Let the town draw water.                                 |
+| `03F2`  | Ada   | You can do more than that. You can stand in the street and tell them why.                     |
+| `03F3`  | Cal   | They'll call me a thief.                                                                      |
+| `03F4`  | Ada   | Then let them hear it from a man who finally knows what he stole.                             |
+| `03F5`  | Cal   | Will you be there?                                                                            |
+| `03F6`  | Ada   | I never left.                                                                                 |
+
+---
+
+# PART 5 — EMOTION AND ACTING DICTIONARY
+
+The emotion ID is not merely a label for a subtitle. It is an input to the actor's performance controller.
+
+| Emotion ID | Emotion    | Performance interpretation               |
+| ---------- | ---------- | ---------------------------------------- |
+| `01`       | Guarded    | Restricted movement, limited eye contact |
+| `02`       | Wary       | Watchful eyes, restrained posture        |
+| `03`       | Grief      | Lowered gaze, softened facial muscles    |
+| `04`       | Resolve    | Stable posture, direct eye contact       |
+| `05`       | Anger      | Tension in jaw and shoulders             |
+| `06`       | Tenderness | Relaxed face, gentle gaze                |
+
+## Delivery dictionary
+
+| Delivery ID | Delivery | Voice and acting                     |
+| ----------- | -------- | ------------------------------------ |
+| `01`        | Low      | Quiet, controlled voice              |
+| `02`        | Dry      | Flat, restrained, slightly sarcastic |
+| `03`        | Strained | Emotionally pressured voice          |
+| `04`        | Firm     | Clear, confident delivery            |
+| `05`        | Bitter   | Sharp, emotionally charged delivery  |
+| `06`        | Whisper  | Very quiet, intimate delivery        |
+
+An emotion and delivery value can be used to select different performance curves. For example, `GRIEF` combined with `STRAINED` can create a voice that nearly breaks, while `RESOLVE` combined with `FIRM` can create a controlled, decisive performance.
+
+---
+
+# PART 6 — WHAT THE SER PLAYER ACTUALLY DOES
+
+The player interprets the narrative as coordinated instructions across several subsystems.
+
+```
+NARRATIVE BYTECODE
+       |
+       v
+  Scene Decoder
+       |
+       +------> Dialogue / Text
+       |
+       +------> Actor Controller
+       |           |
+       |           +--> Facial Expression
+       |           +--> Eye Tracking
+       |           +--> Body Pose
+       |           +--> Gesture
+       |           +--> Voice Delivery
+       |
+       +------> Camera Controller
+       |
+       +------> Audio Engine
+       |
+       +------> Lighting / Environment
+       |
+       +------> Scene Graph
+                   |
+                   v
+              Graphics Pipeline
+                   |
+                   v
+                 DISPLAY
+```
+
+## Important distinction
+
+The dialogue instruction does not have to contain every facial movement or every animation frame.
+
+Instead, the instruction identifies the actor, dialogue, emotional state, and delivery. The actor controller interprets these through the actor's existing Smart Object model and its available animation library.
+
+For example:
+
+```
+DIALOGUE_REF
+    actor       = CAL
+    text        = "I signed what they put in front of me..."
+    emotion     = GUILT
+    delivery    = STRAINED
+    intensity   = 78
+    expression  = LOWERED_EYES
+    gesture     = HAND_TIGHTENS_ON_HAT
+    voice       = CAL_LOW_STRAINED
+```
+
+The actor controller can blend the facial animation, posture, and gestures over the dialogue duration.
+
+**This is the important architectural idea:** the narrative stream describes what should happen and how it should feel. The SER runtime coordinates the actual performance.
+
+
+
+The next extension worth defining is a proper **ACTOR_PERFORMANCE** instruction with synchronized facial-expression curves, voice timing, gestures, gaze targets, and motion segments. That would let an AI author a complete acted scene without having to transmit individual animation frames.
