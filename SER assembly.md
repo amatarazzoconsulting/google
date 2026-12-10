@@ -1,8 +1,4 @@
-Yes. Since SER is a virtual machine with its own assembly language, I would take this a step further: **SER should use a compact, group-based bytecode format, with automatic type resolution, vector-native operations, and specialized instruction groups for data permutation and audio synthesis.**
-
-The key is to avoid encoding everything as a large instruction with multiple full-sized operands. The VM should decode a small instruction header, identify its instruction family, and then interpret the following bytes according to that instruction's operand schema.
-
-This also makes SER suitable for AI-generated programs: the AI can generate readable SER assembly, while the compiler produces a compact executable stream.
+# SER Assembly for AI presentations
 
 # **1. Compact group-based instruction encoding**
 
