@@ -1,6 +1,6 @@
 # Google and the Next Generation of Search: Crafting the Future of Web Interaction and Beyond
 
-## Revised and Expanded Edition — Including Photographic Drive and Family Memory Systems
+## By Anthony Matarazzo (c) 2026
 
 ---
 
